@@ -78,7 +78,7 @@ function CameraScanner({ onClose, onResult }: { onClose: () => void; onResult: (
         await s.start({ facingMode: "environment" }, {
           fps: 10,
           aspectRatio: 1, // video persegi: muat di layar HP tanpa perlu scroll
-          qrbox: (w, h) => { const m = Math.min(w, h); return { width: Math.floor(m * 0.8), height: Math.floor(m * 0.45) }; },
+          qrbox: (w, h) => { const s = Math.floor(Math.min(w, h) * 0.7); return { width: s, height: s }; }, // bingkai persegi untuk QR
         }, (text) => { if (!done.current) { done.current = true; cb.current(text); } }, () => {});
         running = true;
         if (cancelled) { s.stop().then(() => s.clear()).catch(() => {}); return; }
