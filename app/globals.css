@@ -158,47 +158,60 @@ select.field option { background: #0d0f12; color: #f4f5f7; }
 /* pengaman: halaman tidak pernah bisa digeser ke samping (clip tidak merusak position: sticky) */
 html, body { overflow-x: clip; }
 
-/* ---------- Halaman login (kartu kaca 3D + cahaya berjalan) ---------- */
-.login-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
+/* ---------- Halaman login (cairan emas & perak) ---------- */
+.login-stage { --mx: 0; --my: 0; filter: url("#login-goo"); opacity: 0.55; }
+.login-blob {
+  position: absolute;
+  width: var(--ukuran);
+  height: var(--ukuran);
+  border-radius: 50%;
+  filter: blur(18px);
+  translate: calc(var(--mx) * var(--geser)) calc(var(--my) * var(--geser));
+  transition: translate 0.2s ease-out;
+  animation: login-float 20s ease-in-out infinite alternate;
 }
-.login-grid {
-  background-image: linear-gradient(135deg, white 0.5px, transparent 0.5px), linear-gradient(45deg, white 0.5px, transparent 0.5px);
-  background-size: 30px 30px;
+.login-blob-perak { background: linear-gradient(135deg, #ececec, #777); }
+.login-blob-emas { background: linear-gradient(135deg, #f3d58a, #9a6b1c); }
+@keyframes login-float {
+  33% { transform: translate(7vw, 14vh) scale(1.2); }
+  66% { transform: translate(-5vw, 8vh) scale(0.8); }
+  100% { transform: translate(5vw, -9vh) scale(1.1); }
 }
-.login-tilt {
-  --rx: 0deg; --ry: 0deg;
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
-  transition: transform 0.25s ease-out;
-}
-@keyframes login-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.login-scrim { background: radial-gradient(circle at 50% 50%, rgb(6 7 7 / 0.9) 0, rgb(6 7 7 / 0.75) 260px, transparent 520px); }
+
+/* tanpa opacity: form tetap terlihat walau animasi tersendat */
+@keyframes login-rise { from { transform: translateY(20px); } to { transform: none; } }
 .login-rise { animation: login-rise 0.8s ease both; }
-@keyframes login-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
-.login-pop { animation: login-pop 0.6s cubic-bezier(.34,1.56,.64,1) 0.15s both; }
-@keyframes login-breathe { 0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(0.98); } 50% { opacity: 1; transform: translateX(-50%) scale(1.02); } }
-.login-breathe { animation: login-breathe 8s ease-in-out infinite; }
-.login-breathe-2 { animation: login-breathe 6s ease-in-out 1s infinite; }
 
-.login-beam { position: absolute; opacity: 0.6; filter: blur(1.5px); }
-.login-beam-top, .login-beam-bottom { height: 3px; width: 50%; background: linear-gradient(90deg, transparent, #fff, transparent); }
-.login-beam-left, .login-beam-right { width: 3px; height: 50%; background: linear-gradient(180deg, transparent, #fff, transparent); }
-.login-beam-top { top: 0; animation: beam-x 3.5s ease-in-out infinite; }
-.login-beam-right { right: 0; animation: beam-y 3.5s ease-in-out 0.6s infinite; }
-.login-beam-bottom { bottom: 0; animation: beam-x-rev 3.5s ease-in-out 1.2s infinite; }
-.login-beam-left { left: 0; animation: beam-y-rev 3.5s ease-in-out 1.8s infinite; }
-@keyframes beam-x { 0% { left: -50%; } 71%, 100% { left: 100%; } }
-@keyframes beam-x-rev { 0% { right: -50%; } 71%, 100% { right: 100%; } }
-@keyframes beam-y { 0% { top: -50%; } 71%, 100% { top: 100%; } }
-@keyframes beam-y-rev { 0% { bottom: -50%; } 71%, 100% { bottom: 100%; } }
-.login-dot { position: absolute; border-radius: 9999px; background: rgb(255 255 255 / 0.5); filter: blur(1.5px); animation: login-dot 2.2s ease-in-out infinite alternate; }
-@keyframes login-dot { from { opacity: 0.2; } to { opacity: 0.45; } }
-@keyframes login-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-.login-shine { animation: login-shine 1.5s ease-in-out infinite; }
+.login-group { position: relative; margin-bottom: 1.5rem; transition: transform 0.4s cubic-bezier(.2,1,.3,1); }
+.login-group:focus-within { transform: translateX(8px); }
+.login-input {
+  width: 100%;
+  height: 46px;
+  background: transparent;
+  border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+.login-input::placeholder { color: rgb(255 255 255 / 0.5); }
+/* isian otomatis Chrome: pertahankan latar transparan & teks putih */
+.login-input:-webkit-autofill { -webkit-text-fill-color: #fff; caret-color: #fff; transition: background-color 99999s; }
+.login-line { position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: #3ecf8e; box-shadow: 0 0 12px rgb(62 207 142 / 0.6); transition: width 0.6s cubic-bezier(.2,1,.3,1); }
+.login-input:focus ~ .login-line { width: 100%; }
 
+.login-drop { background: linear-gradient(120deg, #e6e6e6, #e9c670); transition: transform 0.5s cubic-bezier(.175,.885,.32,1.275); }
+.login-btn { transition: letter-spacing 0.3s; }
+@media (hover: hover) {
+  .login-submit:hover .login-drop { transform: scale(1.04, 1.18); }
+  .login-submit:hover .login-btn { letter-spacing: 0.1em; }
+}
+
+@media (max-width: 640px) {
+  .login-blob { width: calc(var(--ukuran) * 0.6); height: calc(var(--ukuran) * 0.6); filter: blur(14px); }
+  .login-scrim { background: rgb(6 7 7 / 0.55); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .login-rise, .login-pop, .login-breathe, .login-breathe-2, .login-beam, .login-dot, .login-shine { animation: none; }
-  .login-beam { display: none; }
-  .login-tilt { transform: none; }
+  .login-rise, .login-blob { animation: none; }
+  .login-group, .login-line, .login-drop, .login-btn { transition: none; }
 }
